@@ -3,9 +3,9 @@ using GM.OTP.Sample.Application;
 using GM.OTP.Sample.Infrastructure;
 using GM.OTP.Sample.Persistence;
 using GM.OTP.Sample.Persistence.Context;
-using GM.OTP.Sample.Domain.BoundedContext.MessageBoundedContext.InboxMessageAggregate;
-using GM.OTP.Sample.Domain.Events.Otp;
-using GM.OTP.Sample.Domain.Events.Users;
+using GM.OTP.Sample.Domain.BoundedContext.MessagingBoundedContext.InboxMessageAggregate;
+using GM.OTP.Sample.Application.Events.Otp;
+using GM.OTP.Sample.Application.Events.Users;
 using GM.OTP.Sample.Worker.InboxHandlers;
 using Microsoft.EntityFrameworkCore;
 

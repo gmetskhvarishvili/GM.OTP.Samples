@@ -1,6 +1,6 @@
 using GM.EntityFramework.Domain.Abstractions;
 
-namespace GM.OTP.Sample.Domain.BoundedContext.MessageBoundedContext.InboxMessageAggregate;
+namespace GM.OTP.Sample.Domain.BoundedContext.MessagingBoundedContext.InboxMessageAggregate;
 
 /// <summary>
 /// The service's inbox row. GM.Messaging creates it (InboxMessage.Create&lt;T&gt;, which only needs this

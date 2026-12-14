@@ -1,6 +1,6 @@
 using GM.EntityFramework.Domain.Exceptions;
-using GM.OTP.Sample.Domain.BoundedContext.MessageBoundedContext.InboxMessageAggregate.Interfaces;
-using GM.OTP.Sample.Domain.BoundedContext.MessageBoundedContext.OutboxMessageAggregate.Interfaces;
+using GM.OTP.Sample.Domain.BoundedContext.MessagingBoundedContext.InboxMessageAggregate.Interfaces;
+using GM.OTP.Sample.Domain.BoundedContext.MessagingBoundedContext.OutboxMessageAggregate.Interfaces;
 using GM.OTP.Sample.Domain.BoundedContext.OtpBoundedContext.OtpChallengeAggregate.Interfaces;
 using GM.OTP.Sample.Domain.SeedWork;
 using GM.OTP.Sample.Persistence.Context;

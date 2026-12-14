@@ -1,4 +1,4 @@
-using GM.OTP.Sample.Domain.Events.Otp;
+using GM.OTP.Sample.Application.Events.Otp;
 using Xunit;
 
 namespace GM.OTP.Sample.Tests;

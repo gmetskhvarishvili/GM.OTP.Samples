@@ -1,9 +1,9 @@
 using FluentValidation;
 using GM.Mediator.Contracts;
 using GM.OTP.Models;
-using GM.OTP.Sample.Domain.BoundedContext.MessageBoundedContext.OutboxMessageAggregate;
+using GM.OTP.Sample.Domain.BoundedContext.MessagingBoundedContext.OutboxMessageAggregate;
 using GM.OTP.Sample.Domain.BoundedContext.OtpBoundedContext.OtpChallengeAggregate;
-using GM.OTP.Sample.Domain.Events.Otp;
+using GM.OTP.Sample.Application.Events.Otp;
 using GM.OTP.Sample.Domain.SeedWork;
 using GM.OTP.Services;
 
