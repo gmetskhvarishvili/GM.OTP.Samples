@@ -1,7 +1,7 @@
 using GM.Messaging.Domain.Events;
 using Wolverine.Attributes;
 
-namespace GM.OTP.Sample.Domain.Events.Otp;
+namespace GM.OTP.Sample.Application.Events.Otp;
 
 /// <summary>
 /// GM.OTP's own inbound contract: a request to issue a one-time code. Framed in OTP terms

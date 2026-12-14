@@ -1,10 +1,11 @@
 using GM.API.Startup;
 using GM.Messaging.AspNetCore;
+using GM.Messaging.Persistence;
 using GM.OTP;
+using GM.OTP.Sample.Domain.BoundedContext.MessagingBoundedContext.InboxMessageAggregate;
 using GM.OTP.Sample.Infrastructure;
 using GM.OTP.Sample.Persistence;
 using GM.OTP.Sample.Persistence.Context;
-using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.EntityFrameworkCore;
 
 var builder = ProgramExtension.CreateGMBuilder(args);
@@ -19,7 +20,9 @@ builder.Services.AddGMOtp();
 builder.Services.AddPersistence(builder.Configuration);
 builder.Services.AddInfrastructure(builder.Configuration);
 
-builder.Services.AddHealthChecks();
+// The inbox the consumer worker fills and the background worker drains is in this database too. Registering it here
+// adds /admin/messaging/inbox (backlog, dead letters, requeue, purge) next to the outbox endpoints.
+builder.Services.AddGMInbox<InboxMessage, ApplicationDbContext>();
 
 var app = builder.Build();
 
@@ -28,16 +31,14 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
+// UseGMServices also maps the health endpoints (GM.HealthChecks): /health/live runs only the self-check, so liveness
+// doesn't depend on downstream services; /health/ready and /health/startup run the dependency checks, here the
+// database check that AddInfrastructure registers.
 app.UseGMServices();
-// GM.Messaging's admin endpoints under /admin/messaging (this host's outbox: backlog, dead letters, requeue, purge).
-// The sample has no login, so they're open; a real service passes its own policy:
-// admin.AuthorizationPolicy = "your-policy".
+// GM.Messaging's admin endpoints under /admin/messaging: the outbox and inbox (backlog, dead letters, requeue, purge)
+// and subject keys (re-wrap, forget a person). The sample has no login, so they're open; a real service passes its own
+// policy: admin.AuthorizationPolicy = "your-policy".
 app.MapGMMessagingAdmin(admin => admin.AllowAnonymous = true);
-
-// Liveness must not depend on downstream dependencies, so it runs no checks; readiness runs
-// every registered health check (none here yet). See engineering baseline §11.
-app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false });
-app.MapHealthChecks("/health/ready");
 
 using (var scope = app.Services.CreateScope())
 {
@@ -64,3 +65,6 @@ using (var scope = app.Services.CreateScope())
 }
 
 await app.RunAsync();
+
+// Exposes the implicit top-level Program class to the test project (GmWebApplicationFactory<Program>).
+public partial class Program;

@@ -1,7 +1,7 @@
 using GM.Messaging.Domain.Events;
 using Wolverine.Attributes;
 
-namespace GM.OTP.Sample.Domain.Events.Otp;
+namespace GM.OTP.Sample.Application.Events.Otp;
 
 /// <summary>
 /// Emitted after a one-time code is generated, for GM.Notifications to deliver.

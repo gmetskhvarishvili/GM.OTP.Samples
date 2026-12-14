@@ -1,5 +1,5 @@
 using GM.Messaging.Persistence.Configuration;
-using GM.OTP.Sample.Domain.BoundedContext.MessageBoundedContext.InboxMessageAggregate;
+using GM.OTP.Sample.Domain.BoundedContext.MessagingBoundedContext.InboxMessageAggregate;
 
 namespace GM.OTP.Sample.Persistence.Configuration;
 

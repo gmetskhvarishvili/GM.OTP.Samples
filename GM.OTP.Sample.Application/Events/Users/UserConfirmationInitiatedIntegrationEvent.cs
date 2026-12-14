@@ -1,7 +1,7 @@
 using GM.Messaging.Domain.Events;
 using Wolverine.Attributes;
 
-namespace GM.OTP.Sample.Domain.Events.Users;
+namespace GM.OTP.Sample.Application.Events.Users;
 
 // MessageIdentity must match the alias on the publisher (GM.Identity) so Wolverine resolves this
 // local type from the incoming cross-service message-type header.

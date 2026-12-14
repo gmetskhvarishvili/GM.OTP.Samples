@@ -121,7 +121,7 @@ namespace GM.OTP.Sample.Persistence.Migrations
                     b.ToTable("DomainEvents", "domainEvents");
                 });
 
-            modelBuilder.Entity("GM.OTP.Sample.Domain.BoundedContext.MessageBoundedContext.InboxMessageAggregate.InboxMessage", b =>
+            modelBuilder.Entity("GM.OTP.Sample.Domain.BoundedContext.MessagingBoundedContext.InboxMessageAggregate.InboxMessage", b =>
                 {
                     b.Property<Guid>("EventId")
                         .HasColumnType("uuid")
@@ -220,7 +220,7 @@ namespace GM.OTP.Sample.Persistence.Migrations
                     b.ToTable("inbox_messages", "messaging");
                 });
 
-            modelBuilder.Entity("GM.OTP.Sample.Domain.BoundedContext.MessageBoundedContext.OutboxMessageAggregate.OutboxMessage", b =>
+            modelBuilder.Entity("GM.OTP.Sample.Domain.BoundedContext.MessagingBoundedContext.OutboxMessageAggregate.OutboxMessage", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()

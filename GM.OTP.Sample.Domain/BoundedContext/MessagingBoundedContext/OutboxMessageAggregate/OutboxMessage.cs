@@ -3,7 +3,7 @@ using GM.EntityFramework.Domain.Abstractions;
 using GM.Messaging.Domain.Events;
 using GM.Messaging.Domain.Outbox;
 
-namespace GM.OTP.Sample.Domain.BoundedContext.MessageBoundedContext.OutboxMessageAggregate;
+namespace GM.OTP.Sample.Domain.BoundedContext.MessagingBoundedContext.OutboxMessageAggregate;
 
 public class OutboxMessage : GMOutboxMessage, IAggregateRoot
 {

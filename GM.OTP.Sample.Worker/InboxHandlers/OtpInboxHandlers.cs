@@ -2,8 +2,8 @@ using GM.Mediator.Contracts;
 using GM.Messaging.Persistence.Inbox;
 using GM.OTP.Sample.Application.Otp.Commands.GenerateOtp;
 using GM.OTP.Sample.Domain.Constants;
-using GM.OTP.Sample.Domain.Events.Otp;
-using GM.OTP.Sample.Domain.Events.Users;
+using GM.OTP.Sample.Application.Events.Otp;
+using GM.OTP.Sample.Application.Events.Users;
 
 namespace GM.OTP.Sample.Worker.InboxHandlers;
 

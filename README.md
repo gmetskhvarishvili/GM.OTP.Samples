@@ -19,16 +19,16 @@ and [GM.EntityFramework](https://www.nuget.org/packages/GM.EntityFramework). Tar
 ```
 GM.OTP.Samples/
 ├── GM.OTP.Sample.API             # Web API — generate/verify OTP endpoints
-├── GM.OTP.Sample.Application     # CQRS commands + validators (GenerateOtp / VerifyOtp)
-├── GM.OTP.Sample.Domain          # Integration events, the OtpChallenge aggregate, inbox/outbox
-├── GM.OTP.Sample.Infrastructure  # OTP service wiring (code generator / hasher / clock)
+├── GM.OTP.Sample.Application     # CQRS commands + validators (GenerateOtp / VerifyOtp), integration events
+├── GM.OTP.Sample.Domain          # The OtpChallenge aggregate, inbox/outbox (MessagingBoundedContext)
+├── GM.OTP.Sample.Infrastructure  # OTP service wiring (code generator / hasher / clock), health checks
 ├── GM.OTP.Sample.Persistence     # EF Core persistence (PostgreSQL)
 ├── GM.OTP.Sample.Common          # Shared resources
 ├── GM.OTP.Sample.Producer.Worker # Relays the outbox to RabbitMQ
 ├── GM.OTP.Sample.Consumer.Worker # Consumes inbound OTP-request events
 ├── GM.OTP.Sample.Worker          # GM.Messaging inbox worker: ingested events → GenerateOtp
 └── tests/
-    └── GM.OTP.Sample.Tests       # command-validator, event, and aggregate unit tests
+    └── GM.OTP.Sample.Tests       # unit tests + the messaging admin end-to-end test
 ```
 
 Only the published **GM.*** packages are referenced — no project references into the library repos.
@@ -56,11 +56,20 @@ Only the published **GM.*** packages are referenced — no project references in
   (since GM.Messaging 4.4): encrypted in the outbox, the inbox and on RabbitMQ, plain in handlers. The key ring is
   `Messaging:SensitiveData` (a sample key in appsettings; use a secret store in production), shared with
   the Identity and Notifications samples. `AddGMOutbox(configuration, ...)` and `AddGMInbox(configuration)`
-  register it from that section.
-- **Outbox admin** — the API maps GM.Messaging's admin endpoints in `Program.cs` with
-  `app.MapGMMessagingAdmin(...)`, under `/admin/messaging/outbox`: backlog, dead letters, requeue and purge.
-  The sample has no login, so they're open (`admin.AllowAnonymous = true`); a real service passes its own
-  policy with `admin.AuthorizationPolicy = "your-policy"`.
+  register it from that section. Every host that calls them also has `ConnectionStrings:SubjectKeys`, pointing at
+  the same `subject_keys` database as GM.Identity (`GMIdentitySampleSubjectKeys`; GM.Messaging creates the database
+  and table at startup). That's what per-person keys and crypto-shredding need: every service that reads an event's
+  personal data must reach the same table. The contracts, their routing keys, queues and `[SensitiveData]` fields are
+  listed in [docs/events.md](docs/events.md).
+- **Messaging admin** — the API maps GM.Messaging's admin endpoints in `Program.cs` with
+  `app.MapGMMessagingAdmin(...)`, under `/admin/messaging`: the outbox and the inbox (backlog, dead letters, requeue
+  and purge; the API registers the inbox with `AddGMInbox` so the rows the consumer worker ingests show up too) and
+  subject keys (re-wrap, forget a subject). The sample has no login, so they're open
+  (`admin.AllowAnonymous = true`); a real service passes its own policy with
+  `admin.AuthorizationPolicy = "your-policy"`.
+- **Health checks** — `AddInfrastructure` registers a database check
+  (`services.AddHealthChecks().AddGMDatabaseCheck<ApplicationDbContext>()`, GM.HealthChecks.EntityFramework), and
+  GM.API maps `/health/live` (no dependencies), `/health/ready` and `/health/startup` (the database).
 - **Inbox → OTP** — the consumer worker (`AddGMInbox<InboxMessage, ApplicationDbContext>(configuration)`)
   stores each incoming request with `IngestAsync`, and the
   background worker runs GM.Messaging's inbox worker (`AddGMInboxWorker`) with one
@@ -95,7 +104,10 @@ dotnet test
 ```
 
 The suite covers the command validators, the integration events, and the `OtpChallenge` aggregate —
-pure unit tests that need no RabbitMQ or database.
+pure unit tests that need no RabbitMQ or database — plus `MessagingAdminEndToEndTests`, which hosts the API
+in-process (GM.Testing.AspNetCore's `GmWebApplicationFactory`) and checks the admin endpoints answer anonymously
+for the outbox and inbox, the subject key store is set up, and `/health/ready` checks the database. It needs
+PostgreSQL on `localhost:5432` (as in `appsettings.json`) and no-ops without it; CI starts one.
 
 ## License
 

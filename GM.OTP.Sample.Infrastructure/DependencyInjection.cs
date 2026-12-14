@@ -1,7 +1,9 @@
+using GM.HealthChecks.EntityFramework;
 using GM.Messaging;
 using GM.OTP.Domain.Abstractions;
 using GM.OTP.Options;
 using GM.OTP.Sample.Infrastructure.Services;
+using GM.OTP.Sample.Persistence.Context;
 using GM.OTP.Services;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -11,7 +13,7 @@ namespace GM.OTP.Sample.Infrastructure;
 public static class DependencyInjection
 {
     /// <summary>
-    /// Core OTP services (code generation, hashing, clock, <see cref="OtpManager"/>).
+    /// Core OTP services (code generation, hashing, clock, <see cref="OtpManager"/>) and the database health check.
     /// Used by the API and by the inbox-processing worker.
     /// </summary>
     public static IServiceCollection AddInfrastructure(
@@ -30,6 +32,10 @@ public static class DependencyInjection
             sp.GetRequiredService<ICodeHasher>(),
             sp.GetRequiredService<IDateTimeProvider>(),
             sp.GetRequiredService<OtpOptions>()));
+
+        // Readiness: the API is only ready when it can reach its database (/health/ready runs every check).
+        services.AddHealthChecks()
+            .AddGMDatabaseCheck<ApplicationDbContext>();
 
         return services;
     }
