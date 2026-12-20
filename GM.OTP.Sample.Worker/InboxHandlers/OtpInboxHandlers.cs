@@ -45,6 +45,23 @@ public sealed class TwoFactorChallengeIssuedInboxHandler(IMediator mediator)
         }, cancellationToken);
 }
 
+/// <summary>Sends the code that approves a password change when a user starts one in GM.Identity.</summary>
+public sealed class UserPasswordUpdateInitiatedInboxHandler(IMediator mediator)
+    : IInboxHandler<UserPasswordUpdateInitiatedIntegrationEvent>
+{
+    // Stored under Subject (the user id GM.Identity verifies against) and sent to Destination over the channel
+    // the user picked.
+    public Task HandleAsync(UserPasswordUpdateInitiatedIntegrationEvent integrationEvent, CancellationToken cancellationToken) =>
+        mediator.Send(new GenerateOtpCommand
+        {
+            Subject = integrationEvent.Subject,
+            Destination = integrationEvent.Destination,
+            Purpose = OtpPurpose.UpdatePassword,
+            Channel = integrationEvent.Channel,
+            UserId = integrationEvent.UserId
+        }, cancellationToken);
+}
+
 /// <summary>Generates a code another service asked for; the event is already framed in OTP terms.</summary>
 public sealed class OtpRequestedInboxHandler(IMediator mediator) : IInboxHandler<OtpRequestedIntegrationEvent>
 {

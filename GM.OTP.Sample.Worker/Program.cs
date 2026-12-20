@@ -20,6 +20,7 @@ builder.Services.AddPersistence(builder.Configuration);
 builder.Services.AddGMInboxWorker<InboxMessage, ApplicationDbContext>();
 builder.Services.AddGMInboxHandler<UserConfirmationInitiatedIntegrationEvent, UserConfirmationInitiatedInboxHandler>();
 builder.Services.AddGMInboxHandler<TwoFactorChallengeIssuedIntegrationEvent, TwoFactorChallengeIssuedInboxHandler>();
+builder.Services.AddGMInboxHandler<UserPasswordUpdateInitiatedIntegrationEvent, UserPasswordUpdateInitiatedInboxHandler>();
 builder.Services.AddGMInboxHandler<OtpRequestedIntegrationEvent, OtpRequestedInboxHandler>();
 
 var app = builder.Build();
