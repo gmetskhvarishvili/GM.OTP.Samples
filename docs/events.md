@@ -47,7 +47,8 @@ Bound by `ConsumerTopology:Bindings` in `GM.OTP.Sample.Consumer.Worker/appsettin
 |---|---|---|---|---|---|
 | `UserConfirmationInitiatedIntegrationEvent` | `user.confirmation.initiated` | `gm.otp.user-confirmation-initiated` ← `gm.events` / `user.confirmation.initiated` | **`Subject`**, `ConfirmationType` | GM.Identity `ConfirmUserInit` | `UserConfirmationInitiatedInboxHandler` → `GenerateOtp` (purpose `ConfirmUser`) |
 | `OtpRequestedIntegrationEvent` | `otp.requested` | `gm.otp.otp-requested` ← `gm.events` / `otp.requested` | **`Subject`**, **`Destination`**, `Purpose`, `Channel` | any service that needs a code | `OtpRequestedInboxHandler` → `GenerateOtp` |
-| `TwoFactorChallengeIssuedIntegrationEvent` | `user.twofactor.challenge` | none: no binding in `ConsumerTopology` yet (known issue) | **`Subject`**, **`Destination`** (optional), `Channel` (default `0`) | GM.Identity, when a 2FA login needs a code | `TwoFactorChallengeIssuedInboxHandler` → `GenerateOtp` (purpose `TwoFactor`) |
+| `TwoFactorChallengeIssuedIntegrationEvent` | `user.twofactor.challenge` | `gm.otp.user-twofactor-challenge` ← `gm.events` / `user.twofactor.challenge` | **`Subject`**, **`Destination`** (optional), `Channel` (default `0`) | GM.Identity, when a 2FA login needs a code | `TwoFactorChallengeIssuedInboxHandler` → `GenerateOtp` (purpose `TwoFactor`) |
+| `UserPasswordUpdateInitiatedIntegrationEvent` | `user.password.update.initiated` | `gm.otp.user-password-update-initiated` ← `gm.events` / `user.password.update.initiated` | **`Subject`** (the user id), **`Destination`**, `Channel` | GM.Identity `UpdateUserPasswordInit` | `UserPasswordUpdateInitiatedInboxHandler` → `GenerateOtp` (purpose `UpdatePassword`) |
 
 ## Example chain: account confirmation
 
